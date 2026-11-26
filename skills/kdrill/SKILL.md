@@ -4,7 +4,7 @@ description: Spaced-repetition quiz coach. Turns any URL into question cards and
 compatibility: Claude Code only (uses its session scheduler, CronCreate/CronDelete). Alerts need macOS.
 ---
 
-# Knowledge Drill - kdrill
+# kdrill (Knowledge Drill)
 
 ## Helper script
 Cards, progress and settings live in `~/.claude/kdrill/state.json`. Never edit that file directly; always go through the helper script:

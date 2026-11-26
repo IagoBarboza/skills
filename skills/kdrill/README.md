@@ -1,4 +1,4 @@
-# Knowledge Drill - kdrill
+# kdrill (Knowledge Drill)
 
 ![kdrill asking a question and grading the answer](assets/demo.gif)
 
