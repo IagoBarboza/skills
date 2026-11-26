@@ -5,8 +5,10 @@ Spaced-repetition quiz coach for [Claude Code](https://claude.com/claude-code). 
 ## Install
 
 ```
-npx skills add IagoBarboza/kdrill
+npx skills add IagoBarboza/kdrill -g -a claude-code
 ```
+
+`-g` installs it for all your projects; `-a claude-code` installs it for Claude Code only.
 
 ## Use
 
@@ -36,6 +38,7 @@ npx skills add IagoBarboza/kdrill
 
 ## Limitations
 
+- Requires Claude Code: the schedule uses its `CronCreate`/`CronDelete` tools. Other agents can't run scheduled questions.
 - The schedule uses Claude Code's session scheduler: it runs only while that session is open, fires when the session is idle, and expires after 30 days (`resume` restarts it).
 - macOS only: an alert pops up for each new question when you're not looking at the session's tab; with Terminal.app, **Answer** jumps back to it. Requires Do Not Disturb to be off. Turn it off with `/kdrill notify off`.
 - Pages behind a login need a matching connector (e.g. Notion MCP).

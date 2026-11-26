@@ -1,6 +1,7 @@
 ---
 name: kdrill
 description: Spaced-repetition quiz coach. Turns any URL into question cards and asks them on a schedule, grading each answer. Use for /kdrill, requests to be quizzed on something read or watched, or when the user answers a pending kdrill question.
+compatibility: Claude Code only (uses its session scheduler, CronCreate/CronDelete). Alerts need macOS.
 ---
 
 # kdrill
