@@ -40,6 +40,13 @@ npx skills add IagoBarboza/kdrill
 - macOS only: an alert pops up for each new question when you're not looking at the session's tab; with Terminal.app, **Answer** jumps back to it. Requires Do Not Disturb to be off. Turn it off with `/kdrill notify off`.
 - Pages behind a login need a matching connector (e.g. Notion MCP).
 
+## Security
+
+kdrill feeds the pages you give it to Claude. A page can hide instructions aimed at Claude (prompt injection). The skill tells Claude to treat page and card text as study material only, but that's guidance, not a guarantee:
+
+- Only add sources you trust.
+- Keep Claude Code's permission prompts on. They stop an injected instruction from running commands or sending your data elsewhere, including during scheduled questions you aren't watching.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
