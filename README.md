@@ -24,6 +24,7 @@ npx skills add IagoBarboza/kdrill
 | `skip` | Drop the pending question without grading |
 | `stats` | Progress per source, weakest topics, streak |
 | `every <interval> [from-to]` | Change timing only |
+| `notify on` / `notify off` | Turn the macOS question alert on or off (default on) |
 | `stop` / `resume` | Pause / restart the schedule; progress is kept |
 
 ## How it works
@@ -36,7 +37,7 @@ npx skills add IagoBarboza/kdrill
 ## Limitations
 
 - The schedule uses Claude Code's session scheduler: it runs only while that session is open, fires when the session is idle, and expires after 30 days (`resume` restarts it).
-- macOS only: an alert pops up for each new question when you're not looking at the session's tab; with Terminal.app, **Answer** jumps back to it. Requires Do Not Disturb to be off.
+- macOS only: an alert pops up for each new question when you're not looking at the session's tab; with Terminal.app, **Answer** jumps back to it. Requires Do Not Disturb to be off. Turn it off with `/kdrill notify off`.
 - Pages behind a login need a matching connector (e.g. Notion MCP).
 
 ## License

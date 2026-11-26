@@ -26,6 +26,7 @@ Below, `kd <command>` is shorthand for that line (e.g. `kd grade 3`).
 | `skip` | `kd skip` |
 | `stats` | `kd stats` as a compact table. |
 | `every <interval> [<from>-<to>]` | Change timing only: `kd settings` with the given values, then replace the `/kdrill tick` cron (see Schedule). No ingest; pending question kept. Report the next run. |
+| `notify on\|off` | `kd settings --notify on\|off`. Turns the macOS alert on `tick` on or off; questions still appear in the session. Schedule untouched. |
 | `stop` | `CronDelete` every `/kdrill tick` job. Progress is kept. |
 | `resume` | Recreate the `/kdrill tick` cron from saved settings (`kd stats` shows them; see Schedule). No ingest. Then show the pending question, or `ask` if none. |
 
@@ -42,7 +43,8 @@ Steps:
 2. `kd settings --interval <interval> --start-hour <from> --end-hour <to>` with the given values.
 3. Delete any existing `/kdrill tick` cron, then create one (see Schedule).
 4. macOS + Terminal.app only: run `kd tabs`, pick the tab whose title matches this session, `kd settings --tty <tty>` (lets the alert jump back to it). Skip otherwise.
-5. Ask the first question now (`ask`).
+5. macOS + notifications on (`kd stats`): add one line saying each scheduled question also pops a macOS alert, and `/kdrill notify off` disables it.
+6. Ask the first question now (`ask`).
 
 ## Ingest
 1. Read the URL with the best tool: WebFetch, `gh`, or a connector for logged-in pages (e.g. Notion MCP). Can't read it → say so, skip. Never invent content.
@@ -55,7 +57,7 @@ Steps:
 `CronCreate` `prompt: "/kdrill tick"`, off-minute cron (`*/20 9-21 * * *`, `7 9-21/2 * * *`). Tell the user: next run, and that jobs live in this session and expire after 30 days.
 
 ## Ask
-- `ASK` → show only `🧠 <source_title> · <topic>` + question. On `tick`, also run `kd notify` (macOS-only alert, skipped when the session tab is focused; no-op elsewhere).
+- `ASK` → show only `🧠 <source_title> · <topic>` + question. On `tick`, also run `kd notify` (macOS-only alert, skipped when notifications are off or the session tab is focused; no-op elsewhere).
 - `PENDING` / `OUTSIDE_HOURS` / `NONE_DUE` on `tick` → one line, nothing else.
 
 ## Grade (user answers a pending question)

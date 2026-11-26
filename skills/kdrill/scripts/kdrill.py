@@ -8,7 +8,7 @@ BOX_DAYS = {1: 1, 2: 2, 3: 4, 4: 8, 5: 16}
 
 def load():
     if not os.path.exists(STATE):
-        return {"settings": {"interval": "2h", "start_hour": 9, "end_hour": 22},
+        return {"settings": {"interval": "2h", "start_hour": 9, "end_hour": 22, "notify": True},
                 "sources": {}, "cards": [], "pending": None, "log": {}, "last_source": None}
     with open(STATE) as f:
         return json.load(f)
@@ -28,6 +28,7 @@ def cmd_settings(a):
     for k in ("interval", "start_hour", "end_hour", "tty"):
         v = getattr(a, k)
         if v is not None: s["settings"][k] = v
+    if a.notify is not None: s["settings"]["notify"] = a.notify == "on"
     save(s); out(s["settings"])
 
 def cmd_sources(a):
@@ -108,6 +109,8 @@ def cmd_notify(a):
     s = load()
     if not s["pending"]: return out({"error": "no pending question"})
     c = find(s, s["pending"]["card_id"])
+    if not s["settings"].get("notify", True):
+        return out({"started": False, "error": "notifications are off"})
     if sys.platform != "darwin" or not shutil.which("osascript"):
         return out({"started": False, "error": "notifications are macOS-only"})
     title = "🧠 kdrill · " + c["topic"]
@@ -156,7 +159,7 @@ def cmd_stats(a):
         d["mastered(box>=4)"] += c["box"] >= 4
         d["struggling(box1,answered)"] += c["box"] == 1 and bool(c["history"])
     weak = sorted([c for c in cards if c["history"]], key=lambda c: (sum(h["score"] for h in c["history"]) / len(c["history"])))[:5]
-    out({"settings": s["settings"], "asked_today": s["log"].get(today(), 0), "pending": s["pending"],
+    out({"settings": {"notify": True, **s["settings"]}, "asked_today": s["log"].get(today(), 0), "pending": s["pending"],
          "by_source": per_src, "weakest": [{"topic": c["topic"], "avg": round(sum(h["score"] for h in c["history"]) / len(c["history"]), 2)} for c in weak],
          "streak_days": streak(s["log"])})
 
@@ -167,7 +170,7 @@ def streak(log):
     return n
 
 p = argparse.ArgumentParser(); sp = p.add_subparsers(dest="cmd", required=True)
-x = sp.add_parser("settings"); x.add_argument("--interval"); x.add_argument("--tty"); x.add_argument("--start-hour", dest="start_hour", type=int); x.add_argument("--end-hour", dest="end_hour", type=int); x.set_defaults(f=cmd_settings)
+x = sp.add_parser("settings"); x.add_argument("--interval"); x.add_argument("--tty"); x.add_argument("--start-hour", dest="start_hour", type=int); x.add_argument("--end-hour", dest="end_hour", type=int); x.add_argument("--notify", choices=["on", "off"]); x.set_defaults(f=cmd_settings)
 sp.add_parser("sources").set_defaults(f=cmd_sources)
 x = sp.add_parser("set-cards"); x.add_argument("file"); x.set_defaults(f=cmd_set_cards)
 x = sp.add_parser("remove-source"); x.add_argument("url"); x.set_defaults(f=cmd_remove_source)
