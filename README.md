@@ -46,6 +46,7 @@ kdrill feeds the pages you give it to Claude. A page can hide instructions aimed
 
 - Only add sources you trust.
 - Keep Claude Code's permission prompts on. They stop an injected instruction from running commands or sending your data elsewhere, including during scheduled questions you aren't watching.
+- Auto and bypass permission modes approve actions without asking you, which weakens this protection. For the strongest setup, run kdrill in a session in default mode, or add a deny rule such as `"deny": ["WebFetch"]` and allow only the sites you study from.
 
 ## License
 
