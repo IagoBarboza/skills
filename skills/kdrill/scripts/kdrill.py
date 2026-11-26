@@ -109,7 +109,7 @@ def cmd_notify(a):
     if not s["pending"]: return out({"error": "no pending question"})
     c = find(s, s["pending"]["card_id"])
     if sys.platform != "darwin" or not shutil.which("osascript"):
-        return out({"notified": False, "error": "notifications are macOS-only"})
+        return out({"started": False, "error": "notifications are macOS-only"})
     title = "🧠 kdrill · " + c["topic"]
     tty = s["settings"].get("tty") or ""
     script = """on run argv
@@ -137,8 +137,8 @@ end if
 end run"""
     subprocess.Popen(["osascript", "-e", script, title, c["question"], tty],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
-    r = subprocess.CompletedProcess([], 0, "", "")
-    out({"notified": r.returncode == 0, "error": r.stderr.strip() or None})
+    # Runs in the background (the dialog waits for a click), so delivery can't be confirmed here.
+    out({"started": True})
 
 def cmd_tabs(a):
     """List Terminal tabs (tty | title) so the session's tab can be saved with settings --tty."""
