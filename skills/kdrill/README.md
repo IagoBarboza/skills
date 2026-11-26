@@ -1,6 +1,6 @@
 # kdrill - Knowledge Drill
 
-![kdrill asking a question and grading the answer](../../assets/kdrill-demo.gif)
+![kdrill asking a question and grading the answer](assets/demo.gif)
 
 Spaced-repetition quiz coach for [Claude Code](https://claude.com/claude-code). Give it any URL — an article, docs page, course notes, a Notion page — and it turns the content into question cards, then quizzes you on a schedule. You answer in free text; Claude grades it (0–3) against the source and gives feedback. Cards you miss come back tomorrow; cards you know come back less and less often.
 

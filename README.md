@@ -8,7 +8,7 @@ Agent skills by Iago Barboza, installable with the [`skills`](https://skills.sh)
 
 ## kdrill in action
 
-![kdrill asking a question and grading the answer](assets/kdrill-demo.gif)
+![kdrill asking a question and grading the answer](skills/kdrill/assets/demo.gif)
 
 ## License
 
